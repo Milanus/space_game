@@ -14,6 +14,9 @@ window.HTMLCanvasElement.prototype.getContext = () => ({
   moveTo() {}, lineTo() {}, quadraticCurveTo() {}, stroke() {}, drawImage() {},
   createLinearGradient: () => ({ addColorStop() {} }),
   createRadialGradient: () => ({ addColorStop() {} }),
+  // malovanie: bod padne vzdy do najvrchnejsej plochy
+  isPointInPath: () => true, putImageData() {},
+  getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
   globalAlpha: 1, fillStyle: '', strokeStyle: '', lineWidth: 1, lineCap: 'butt',
 });
 
@@ -21,6 +24,7 @@ const errors = [];
 window.addEventListener('error', (e) => errors.push(String(e.error || e.message)));
 
 globalThis.window = window;
+globalThis.Path2D = class { addPath() {} };
 globalThis.document = window.document;
 globalThis.localStorage = window.localStorage;
 globalThis.requestAnimationFrame = () => 0;
@@ -48,7 +52,7 @@ let fails = 0;
 const ok = (c, m) => { console.log(c ? 'OK  ' : 'FAIL', m); if (!c) fails++; };
 
 const cards = $$('.card');
-ok(cards.length === 14, `hub ma 14 hier (${cards.length})`);
+ok(cards.length === 16, `hub ma 16 hier (${cards.length})`);
 
 /* ---- JAZYK ---- */
 ok(window.document.documentElement.lang === 'cs', 'jazyk: html lang je cs');
@@ -60,7 +64,7 @@ ok(cards[0].querySelector('.card-name').textContent === 'Najdi dvojice',
   `jazyk: nazov hry (${cards[0].querySelector('.card-name').textContent})`);
 
 /* ---- ZALOZKY ---- */
-ok($$('.sec-tab').length === 2 && !$('#game-cards').hidden && $('#pet-cards').hidden,
+ok($$('.sec-tab').length === 3 && $('#paint-cards').hidden && !$('#game-cards').hidden && $('#pet-cards').hidden,
   'zalozky: na zaciatku je otvoreny vesmir');
 ok($$('#game-cards .card').length === 7 && $$('#pet-cards .card').length === 7, 'zalozky: 7 + 7 hier');
 ok($$('.sec-tab')[1].textContent.trim() === 'Zvířátka', `zalozky: prelozeny nazov (${$$('.sec-tab')[1].textContent.trim()})`);
@@ -410,6 +414,31 @@ fire(vsvg, 'pointerup', 30, 74);
 ok($$('.bd-band').length === 8, `obvaz: brusko obviazane (${$$('.bd-band').length})`);
 await sleep(1700);
 ok($('#win').classList.contains('show'), 'obvaz: obviazane = vyhra');
+
+/* ---- 15.-16. MALOVANIE ---- */
+for (const [slot, label] of [[14, 'omalovanky'], [15, 'kreslenie']]) {
+  $('#win-home').click();
+  await sleep(20);
+  $$('.card-slot')[slot].querySelectorAll('.lvl')[0].click();
+  await sleep(30);
+  const pageEl = $('.pt-page');
+  $('.pt-page canvas').getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 });
+  ok($('.pt-done').disabled && $('.pt-undo').disabled, `${label}: prazdny papier sa neda dokoncit`);
+  $('[data-tool="bucket"]').click();
+  fire(pageEl, 'pointerdown', 50, 45);
+  fire(pageEl, 'pointerup', 50, 45);
+  ok(!$('.pt-done').disabled, `${label}: plechovka vyfarbila`);
+  $('.pt-undo').click();
+  ok($('.pt-done').disabled, `${label}: krok spat`);
+  $('[data-tool="eraser"]').click();
+  $('[data-color="blue"]').click();
+  ok($('[data-tool="brush"]').classList.contains('on'), `${label}: farba po gume prepne na stetec`);
+  fire(pageEl, 'pointerdown', 20, 20);
+  fire(pageEl, 'pointermove', 60, 60);
+  fire(pageEl, 'pointerup', 60, 60);
+  $('.pt-done').click();
+  ok($('#win').classList.contains('show'), `${label}: hotovo = vyhra`);
+}
 
 ok(errors.length === 0, `ziadne chyby v konzole (${errors.join(' | ')})`);
 console.log(fails ? `\n${fails} FAILS` : '\nvsetko OK');

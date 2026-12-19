@@ -117,6 +117,20 @@ for (const l of LANGS) {
   for (const k of sk) ok(DICT[l][k], `jazyk ${l}: chyba preklad ${k}`);
 }
 
+/* ---- PLECHOVKA (vyplnenie plochy) ---- */
+const { floodMask } = await import('../js/games/easel.js');
+{
+  // 7x5, zvisla ciara v stlpci 3
+  const px = new Uint8ClampedArray(7 * 5 * 4);
+  for (let y = 0; y < 5; y++) px.set([255, 0, 0, 255], (y * 7 + 3) * 4);
+  const row = (o, x = 0) => [...floodMask(px, 7, 5, x, 2, o).slice(14, 21)].join('');
+  ok(row({ grow: 0 }) === '1110000', 'plechovka: zastavi sa na ciare');
+  ok(row({ grow: 1 }) === '1111000', 'plechovka: rozsirenie zajde pod hranu ciary, nie za nu');
+  ok(row({ grow: 0 }, 3) === '0001000', 'plechovka: prefarbi samotnu ciaru');
+  px.fill(0, (2 * 7 + 3) * 4, (2 * 7 + 4) * 4);
+  ok(row({ grow: 0 }) === '1111111', 'plechovka: cez dieru v ciare vytecie');
+}
+
 /* ---- ULOZENY POSTUP (hviezdy, urovne, zvuk) ---- */
 const store = new Map();
 globalThis.localStorage = {

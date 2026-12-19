@@ -40,10 +40,11 @@ Zvuk sa vypína tlačidlom v menu - `setMuted()` v `js/audio.js`, stav prežije 
 Karta v menu je `.card-slot` (obal) = tlačidlo `.card` + bodky `.lvl` s úrovňami; bodka
 spustí danú úroveň, takže `saveLevel()` ukladá poslednú hranú, nie najvyššiu dosiahnutú.
 
-Menu má záložky: pole `SECTIONS` v `js/main.js` (sekcia = `id`, mriežka `#game-cards` / `#pet-cards`,
+Menu má záložky: pole `SECTIONS` v `js/main.js` (sekcia = `id`, mriežka `#game-cards` / `#pet-cards` / `#paint-cards`,
 zoznam hier). Novú hru pridaj do `games` správnej sekcie; i18n kľúč záložky je `sec.<id>`. Posledná
 záložka sa ukladá ako `section` v tom istom kľúči. Zvieracie hry zdieľajú pomôcky v `js/games/clinic.js`
-(`nextPet()` vyberá náhodné zvieratko bez opakovania).
+(`nextPet()` vyberá náhodné zvieratko bez opakovania). Maľovanie (`coloring.js`, `drawing.js`) stojí na
+`js/games/easel.js`; nový obrázok na vyfarbenie = záznam v `PICTURES` (`regions` zdola nahor + `lines`).
 
 ### Grafika (js/art.js)
 

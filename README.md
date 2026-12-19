@@ -23,6 +23,8 @@ Stačí statický server, žiadny build. Na tablete otvor adresu notebooku v tej
 | Čo nasleduje? | doplní chýbajúci obrázok v postupnosti | ABAB → ABBC |
 | Prvé písmeno | vyberie hlásku, na ktorú sa obrázok začína | 2 → 4 písmená |
 | Poskladaj tvar | ťahá dieliky do obrysu (raketa, ufo, hviezda) | 3 → 6 dielikov |
+| Omaľovánky | vyfarbuje obrázok plechovkou alebo štetcom | 6 obrázkov |
+| Voľné kreslenie | kreslí na prázdny papier | biely papier, nočná obloha |
 
 Za každé kolo sú 1-3 hviezdy podľa počtu chýb, najlepší výsledok sa pamätá v prehliadači.
 

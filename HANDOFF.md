@@ -100,6 +100,8 @@ takže preklad musí prepísať aj `data-text` - inak ostane pod novým textom s
 | Umy zúbky | teeth.js | 3 úrovne (3/5/8 špinavých zubov): kefkou šúchať zuby v otvorenej pusinke |
 | Horúčka | fever.js | 3 úrovne (2/3/4 pacienti): teplomer k pusinke, potom ľadový obklad na čelo |
 | Obviaž bruško | bandage.js | 3 úrovne (4/6/8 pásov): ťahať kotúčik obväzu sem a tam cez bruško |
+| Omaľovánky | coloring.js | 6 obrázkov (raketa, ryba, mačka, motýľ, ufo, domček), vždy 3 hviezdy |
+| Voľné kreslenie | drawing.js | biely papier, nočná obloha, vždy 3 hviezdy |
 
 Hviezdy 1-3 podľa počtu chýb, najlepší výsledok na hru sa drží v `localStorage`.
 Úroveň sa posúva tlačidlom "ďalej" po výhre a ukladá sa - pri ďalšom spustení hra
@@ -122,7 +124,7 @@ V `localStorage` je jeden kľúč `vesmirne-hadanky`:
 
 ## Čo je overené a čo nie
 
-Overené: všetkých 14 hier prejde do výhry, offline režim, service worker, cache s fontami,
+Overené: všetkých 16 hier prejde do výhry, offline režim, service worker, cache s fontami,
 vzhľad na 1180×820 a 430×900.
 
 **Neoverené: reálny dotyk na reálnom tablete.** Všetko bolo klikané myšou/syntetickými
@@ -133,7 +135,8 @@ eventmi. Pri prvom hraní s dieťaťom sleduj hlavne:
 - či nie sú terče na ťukanie v "Nájdi rozdiely" primalé,
 - "Zvieracia ambulancia": `SNAP = 11` pri náplastiach a `RUB_NEED = 60` (koľko treba šúchať blato).
 - Zvieracie hry: `EAT = 17` (feed), `REACH = 12` (medicine), `LENS = 17`, `HOLD = 350` ms (xray). `RUB = 6`, `RUB_NEED = 30` (teeth), `REACH = 14` (fever), `EDGE = 15` (bandage). Spoločné pomôcky a `nextPet()` (náhodné zvieratko bez opakovania) sú v `js/games/clinic.js`.
-- Menu má dve záložky (Vesmír, Zvieratká): pole `SECTIONS` v `js/main.js`, posledná záložka sa ukladá ako `section`.
+- Maľovanie: plátno, nástroje a farby sú v `js/games/easel.js`, hrúbky v `WIDTH`, počet krokov späť `UNDO_MAX`. Plechovka v omaľovánke vyfarbí celú plochu z `regions`, na voľnom papieri sa rozleje po čiary (`floodMask()`). Kresba sa neukladá, po odchode z hry zmizne.
+- Menu má tri záložky (Vesmír, Zvieratká, Maľovanie): pole `SECTIONS` v `js/main.js`, posledná záložka sa ukladá ako `section`.
 - Markup vkladaný do hotového `<svg>` cez `innerHTML` (nové zvieratko v kole) musí ísť cez `relink()` z art.js, inak nesedia id gradientov a figúrka je bez farby. Kontroluje to `brokenRefs()` v smoke teste.
 
 ## Nájdené a opravené bugy (nech sa nevrátia)

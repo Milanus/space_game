@@ -18,6 +18,8 @@ import medicine from './games/medicine.js';
 import teeth from './games/teeth.js';
 import fever from './games/fever.js';
 import bandage from './games/bandage.js';
+import coloring from './games/coloring.js';
+import drawing from './games/drawing.js';
 
 // zalozky v menu - kazda ma vlastnu mriezku kariet v index.html
 const SECTIONS = [
@@ -25,6 +27,8 @@ const SECTIONS = [
     games: [pairs, maze, diffs, counting, sequence, letters, tangram] },
   { id: 'pets', cards: 'pet-cards', icon: () => svg(stickered(animal('macka', PALETTE.orange, true))),
     games: [vet, feed, xray, medicine, teeth, fever, bandage] },
+  { id: 'paint', cards: 'paint-cards', icon: () => coloring.icon(),
+    games: [coloring, drawing] },
 ];
 const sectionOf = (g) => SECTIONS.find((s) => s.games.includes(g));
 
