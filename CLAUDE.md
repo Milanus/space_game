@@ -35,16 +35,18 @@ Každá hra v `js/games/` exportuje default:
 Pridanie do poľa `GAMES` v `js/main.js` stačí - menu, lišta s hviezdičkami, prepínanie
 úrovní aj obrazovka výhry idú automaticky. Hviezdy (1-3 podľa počtu chýb) ukladá
 `saveStars()` do localStorage, dosiahnutú úroveň `saveLevel()`. Celý stav je jeden kľúč
-`vesmirne-hadanky`: `{ stars, levels, sound, section }` (starý plochý formát sa ešte načíta).
+`vesmirne-hadanky`: `{ stars, levels, sound, section, clinic }` (starý plochý formát sa ešte načíta).
 Zvuk sa vypína tlačidlom v menu - `setMuted()` v `js/audio.js`, stav prežije reštart.
 Karta v menu je `.card-slot` (obal) = tlačidlo `.card` + bodky `.lvl` s úrovňami; bodka
 spustí danú úroveň, takže `saveLevel()` ukladá poslednú hranú, nie najvyššiu dosiahnutú.
 
-Menu má záložky: pole `SECTIONS` v `js/main.js` (sekcia = `id`, mriežka `#game-cards` / `#pet-cards` / `#paint-cards`,
+Menu má záložky: pole `SECTIONS` v `js/main.js` (sekcia = `id`, mriežka `#game-cards` / `#pet-cards` / `#paint-cards` / `#doctor-cards`,
 zoznam hier). Novú hru pridaj do `games` správnej sekcie; i18n kľúč záložky je `sec.<id>`. Posledná
 záložka sa ukladá ako `section` v tom istom kľúči. Zvieracie hry zdieľajú pomôcky v `js/games/clinic.js`
 (`nextPet()` vyberá náhodné zvieratko bez opakovania). Maľovanie (`coloring.js`, `drawing.js`) stojí na
 `js/games/easel.js`; nový obrázok na vyfarbenie = záznam v `PICTURES` (`regions` zdola nahor + `lines`).
+Moja ordinácia (`doctor.js`): choroby sú v `SICK` (vyšetrenie → liek), ľudia sú `person()` v `art.js`,
+`clinic` = počet dekorácií v čakárni (`saveClinic()`).
 
 ### Grafika (js/art.js)
 

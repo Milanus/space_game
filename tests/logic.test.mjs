@@ -138,7 +138,7 @@ globalThis.localStorage = {
   setItem: (k, v) => store.set(k, String(v)),
 };
 const KEY = 'vesmirne-hadanky';
-const { loadProgress, saveStars, saveLevel, saveSound } =
+const { loadProgress, saveStars, saveLevel, saveSound, saveClinic } =
   await import('../js/util.js');
 
 ok(loadProgress().sound === true, 'ulozenie: zvuk je vychodzo zapnuty');
@@ -154,6 +154,11 @@ saveLevel('maze', 2);
 ok(loadProgress().levels.maze === 2, 'ulozenie: uroven sa zapise');
 saveLevel('maze', 1);
 ok(loadProgress().levels.maze === 1, 'ulozenie: uroven sa da vratit na lahsiu');
+
+ok(loadProgress().clinic === 0, 'ulozenie: ordinacia je na zaciatku prazdna');
+saveClinic(3);
+saveStars('maze', 1);
+ok(loadProgress().clinic === 3, 'ulozenie: dekoracie v ordinacii prezlu dalsie ukladanie');
 
 saveSound(false);
 ok(loadProgress().sound === false, 'ulozenie: vypnuty zvuk sa pamata');

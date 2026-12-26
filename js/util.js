@@ -23,7 +23,8 @@ export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const KEY = 'vesmirne-hadanky';
 
-// Ulozeny stav: { stars: {id: 1-3}, levels: {id: index}, sound: bool, section: id zalozky }.
+// Ulozeny stav: { stars: {id: 1-3}, levels: {id: index}, sound: bool, section: id zalozky,
+// clinic: pocet dekoracii v ordinacii }.
 // Stara verzia mala hviezdy priamo v korenovom objekte ({pairs: 3}) - to este vieme nacitat.
 export function loadProgress() {
   let raw = {};
@@ -41,6 +42,8 @@ export function loadProgress() {
     levels: raw.levels && typeof raw.levels === 'object' ? raw.levels : {},
     sound: raw.sound !== false,
     section: typeof raw.section === 'string' ? raw.section : null,
+    // pocet dekoracii v ordinacii doktorky (pribudaju za vyliecenych pacientov)
+    clinic: Number.isInteger(raw.clinic) && raw.clinic > 0 ? raw.clinic : 0,
   };
 }
 
@@ -64,3 +67,4 @@ export function saveLevel(gameId, level) {
 
 export const saveSound = (on) => save({ sound: !!on });
 export const saveSection = (id) => save({ section: id });
+export const saveClinic = (n) => save({ clinic: n });

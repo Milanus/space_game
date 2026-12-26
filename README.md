@@ -25,6 +25,7 @@ Stačí statický server, žiadny build. Na tablete otvor adresu notebooku v tej
 | Poskladaj tvar | ťahá dieliky do obrysu (raketa, ufo, hviezda) | 3 → 6 dielikov |
 | Omaľovánky | vyfarbuje obrázok plechovkou alebo štetcom | 6 obrázkov |
 | Voľné kreslenie | kreslí na prázdny papier | biely papier, nočná obloha |
+| Moja ordinácia | vyšetrí pacienta, určí chorobu a vylieči ho; čakáreň sa zapĺňa dekoráciami | 3 → 5 pacientov |
 
 Za každé kolo sú 1-3 hviezdy podľa počtu chýb, najlepší výsledok sa pamätá v prehliadači.
 

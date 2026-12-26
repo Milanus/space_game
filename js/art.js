@@ -313,6 +313,86 @@ export const FOODS = {
 export const FOOD_OF = { macka: 'ryba', pes: 'kost', zajac: 'mrkva', mys: 'syr', medved: 'med' };
 
 
+/* ---------- ludia (Moja ordinacia) ---------- */
+// Postava od pasa hore vo viewBoxe 0 0 100 100. Plet a vlasy su ploche farby
+// (nie su v PALETTE, takze pre ne nie su gradienty), tricko berie gradient z palety.
+export const SKINS = ['#f9d9c0', '#eebb94', '#c98c62', '#8d5a3b'];
+export const HAIRS = ['#3b2a20', '#7a4a2a', '#e3b14d', '#c2562d', '#1f1b2b'];
+export const HAIR_STYLES = ['short', 'pigtails', 'bun', 'curly', 'long', 'grandpa'];
+// miesta na tele, kam doktorka priklada nastroje
+export const BODY = {
+  mouth: { x: 50, y: 41 }, forehead: { x: 50, y: 19 }, face: { x: 50, y: 31 },
+  chest: { x: 50, y: 72 }, arm: { x: 26, y: 71 }, hand: { x: 23, y: 88 },
+};
+
+const edge = (c, w = 2) => `stroke="${mix(c, '#241c52', 0.6)}" stroke-width="${w}" stroke-linejoin="round"`;
+const HAIR_BACK = {
+  pigtails: (h) => `<circle cx="26" cy="33" r="8" fill="${h}" ${edge(h)}/><circle cx="74" cy="33" r="8" fill="${h}" ${edge(h)}/>`,
+  bun: (h) => `<circle cx="50" cy="9" r="9" fill="${h}" ${edge(h)}/>`,
+  long: (h) => `<path d="M29 31 q0 -25 21 -25 q21 0 21 25 v25 h-42 Z" fill="${h}" ${edge(h)}/>`,
+};
+const FRINGE = 'M31 29 q0 -18 19 -18 q19 0 19 18 q-9 -2 -13 -9 q-9 7 -25 9 Z';
+const HAIR_FRONT = {
+  short: (h) => `<path d="M31 30 q-1 -19 19 -19 q20 0 19 19 q-5 -9 -19 -10 q-14 1 -19 10 Z" fill="${h}" ${edge(h)}/>`,
+  pigtails: (h) => `<path d="${FRINGE}" fill="${h}" ${edge(h)}/>`,
+  bun: (h) => `<path d="${FRINGE}" fill="${h}" ${edge(h)}/>`,
+  long: (h) => `<path d="${FRINGE}" fill="${h}" ${edge(h)}/>`,
+  curly: (h) => [[33, 22], [39, 15], [47, 12], [55, 12], [62, 15], [67, 22]]
+    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${h}" ${edge(h)}/>`).join(''),
+  // dedko: sive vlasy po bokoch a fuzy
+  grandpa: () => `
+    <path d="M31.5 36 q-3 -14 6 -18 M68.5 36 q3 -14 -6 -18" fill="none" stroke="#c9c9d6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M43 37.5 q7 -4 14 0 q-7 3.5 -14 0 Z" fill="#c9c9d6" stroke="#8d8da3" stroke-width="1"/>`,
+};
+
+export function personFace(mood = 'sad') {
+  const ink = '#2a2258';
+  const brows = mood === 'sad'
+    ? `<path d="M39 24.5 l7 -2 M61 24.5 l-7 -2" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>` : '';
+  const mouth = mood === 'happy'
+    ? `<path d="M44 39 q6 6.5 12 0 Z" fill="#7b2a4d" stroke="${ink}" stroke-width="1.7" stroke-linejoin="round"/>`
+    : mood === 'aah'
+      ? `<ellipse cx="50" cy="42" rx="4.2" ry="5" fill="#7b2a4d" stroke="${ink}" stroke-width="1.6"/>`
+      : `<path d="M45 42 q5 -4 10 0" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+  return `${brows}
+    <ellipse cx="43" cy="30" rx="2.5" ry="3" fill="${ink}"/><ellipse cx="57" cy="30" rx="2.5" ry="3" fill="${ink}"/>
+    <circle cx="42.2" cy="29" r=".9" fill="#fff"/><circle cx="56.2" cy="29" r=".9" fill="#fff"/>
+    <path d="M50 32 q-2 2.5 0 4" fill="none" stroke="${ink}" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>
+    <ellipse cx="37" cy="36" rx="3.5" ry="2.2" fill="#ff7a9c" opacity=".45"/>
+    <ellipse cx="63" cy="36" rx="3.5" ry="2.2" fill="#ff7a9c" opacity=".45"/>
+    ${mouth}`;
+}
+
+// coat = biely plast doktorky so stetoskopom
+export function person({ skin, hair, style = 'short', shirt = PALETTE.blue, coat = false }, mood = 'sad') {
+  const top = coat ? '#f4f6ff' : shirt;
+  const arm = (d) => `<path d="${d}" fill="none" stroke="${ink(top)}" stroke-width="11" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="${top}" stroke-width="7.6" stroke-linecap="round"/>`;
+  const coatParts = coat ? `
+    <path d="M44 53 L50 66 L56 53 Z" fill="${fill(shirt)}"/>
+    <path d="M44 53 L50 66 L56 53" fill="none" stroke="${ink(top)}" stroke-width="1.4"/>
+    <path d="M50 66 V98" stroke="${ink(top)}" stroke-width="1.2" opacity=".6"/>
+    <path d="M42 55 q-3 14 5 18 M58 55 q3 12 -2 17" fill="none" stroke="#56607e" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="55.5" cy="73.5" r="3" fill="#c9d1e6" stroke="#56607e" stroke-width="1.2"/>
+    <rect x="58" y="78" width="8" height="7" rx="1.5" fill="#fff" stroke="${ink(top)}" stroke-width="1"/>
+    <path d="M62 79.5 v4 M60 81.5 h4" stroke="${PALETTE.orange}" stroke-width="1.3" stroke-linecap="round"/>` : '';
+  return `
+    ${HAIR_BACK[style]?.(hair) || ''}
+    ${arm('M34 60 Q22 70 23 85')}${arm('M66 60 Q78 70 77 85')}
+    <circle cx="23" cy="88" r="5.5" fill="${skin}" ${edge(skin)}/>
+    <circle cx="77" cy="88" r="5.5" fill="${skin}" ${edge(skin)}/>
+    <rect x="45" y="44" width="10" height="11" fill="${skin}" ${edge(skin, 1.6)}/>
+    <path d="M30 99 V67 q0 -15 20 -15 q20 0 20 15 V99 Z" fill="${coat ? top : fill(shirt)}" ${S(top)}/>
+    ${coatParts}
+    <circle cx="31" cy="32" r="4" fill="${skin}" ${edge(skin)}/>
+    <circle cx="69" cy="32" r="4" fill="${skin}" ${edge(skin)}/>
+    <circle cx="50" cy="30" r="19" fill="${skin}" ${edge(skin)}/>
+    ${HAIR_FRONT[style](hair)}
+    <g class="pp-face">${personFace(mood)}</g>`;
+}
+// doktorka je stale ta ista - je to "ona"
+export const DOCTOR = { skin: SKINS[0], hair: HAIRS[1], style: 'bun', shirt: PALETTE.pink, coat: true };
+
 export const ICONS = {
   starPlain: `<path d="${starPath(12, 12.4, 10.6, 4.8, 5, 0.34)}" fill="currentColor"/>`,
   // reproduktor; vlny/skrtnutie sa prepinaju cez CSS triedu .off na tlacidle

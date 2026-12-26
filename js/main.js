@@ -20,6 +20,7 @@ import fever from './games/fever.js';
 import bandage from './games/bandage.js';
 import coloring from './games/coloring.js';
 import drawing from './games/drawing.js';
+import doctor from './games/doctor.js';
 
 // zalozky v menu - kazda ma vlastnu mriezku kariet v index.html
 const SECTIONS = [
@@ -29,6 +30,8 @@ const SECTIONS = [
     games: [vet, feed, xray, medicine, teeth, fever, bandage] },
   { id: 'paint', cards: 'paint-cards', icon: () => coloring.icon(),
     games: [coloring, drawing] },
+  { id: 'doctor', cards: 'doctor-cards', icon: () => doctor.icon(),
+    games: [doctor] },
 ];
 const sectionOf = (g) => SECTIONS.find((s) => s.games.includes(g));
 

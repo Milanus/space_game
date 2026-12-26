@@ -52,7 +52,7 @@ let fails = 0;
 const ok = (c, m) => { console.log(c ? 'OK  ' : 'FAIL', m); if (!c) fails++; };
 
 const cards = $$('.card');
-ok(cards.length === 16, `hub ma 16 hier (${cards.length})`);
+ok(cards.length === 17, `hub ma 17 hier (${cards.length})`);
 
 /* ---- JAZYK ---- */
 ok(window.document.documentElement.lang === 'cs', 'jazyk: html lang je cs');
@@ -64,7 +64,7 @@ ok(cards[0].querySelector('.card-name').textContent === 'Najdi dvojice',
   `jazyk: nazov hry (${cards[0].querySelector('.card-name').textContent})`);
 
 /* ---- ZALOZKY ---- */
-ok($$('.sec-tab').length === 3 && $('#paint-cards').hidden && !$('#game-cards').hidden && $('#pet-cards').hidden,
+ok($$('.sec-tab').length === 4 && $('#paint-cards').hidden && $('#doctor-cards').hidden && !$('#game-cards').hidden && $('#pet-cards').hidden,
   'zalozky: na zaciatku je otvoreny vesmir');
 ok($$('#game-cards .card').length === 7 && $$('#pet-cards .card').length === 7, 'zalozky: 7 + 7 hier');
 ok($$('.sec-tab')[1].textContent.trim() === 'Zvířátka', `zalozky: prelozeny nazov (${$$('.sec-tab')[1].textContent.trim()})`);
@@ -438,6 +438,49 @@ for (const [slot, label] of [[14, 'omalovanky'], [15, 'kreslenie']]) {
   fire(pageEl, 'pointerup', 60, 60);
   $('.pt-done').click();
   ok($('#win').classList.contains('show'), `${label}: hotovo = vyhra`);
+}
+
+/* ---- 17. MOJA ORDINACIA ---- */
+{
+  const { SICK, TIMING, EXAMS } = await import(`${ROOT}/js/games/doctor.js`);
+  for (const level of [0, 2]) {
+    $('#win-home').click();
+    await sleep(20);
+    $$('.card-slot')[16].querySelectorAll('.lvl')[level].click();
+    await sleep(30);
+    const dsvg = $('.dr-wrap svg');
+    dsvg.getBoundingClientRect = () => ({ left: 0, top: 0, width: 140, height: 100 });
+    const patients = $$('.pip').length;
+    ok($$('.dr-wait-pt').length === patients, `ordinacia ${level + 1}: ${patients} pacientov v cakarni`);
+    const decorBefore = saved().clinic || 0;
+    const tapOn = (node) => { fire(node, 'pointerdown', 0, 0); fire(dsvg, 'pointerup', 0, 0); };
+    for (let r = 0; r < patients; r++) {
+      tapOn($('.dr-wait-pt rect'));
+      const sick = dsvg.dataset.sick;
+      ok(!!sick && $('.dr-room-exam').getAttribute('display') === null, `ordinacia: pacient ${r + 1} je na lehatku`);
+      // vysetrenie, ktore nic nenajde, nic nepokazi
+      const other = EXAMS.find((e) => e !== SICK[sick].exam);
+      tapOn($(`.dr-tool[data-id="${other}"] circle`));
+      await sleep(TIMING.step + 50);
+      ok($('.dr-diag').getAttribute('display') === 'none', 'ordinacia: zdravy nalez neotvori diagnozu');
+      tapOn($(`.dr-tool[data-id="${SICK[sick].exam}"] circle`));
+      await sleep(TIMING.step + TIMING.show + 50);
+      ok($('.dr-diag').getAttribute('display') === null, `ordinacia: ${SICK[sick].exam} nasiel ${sick}`);
+      if (r === 0) {
+        tapOn($(`.dr-card:not([data-id="${sick}"]) rect`));
+        ok($('.dr-diag').getAttribute('display') === null, 'ordinacia: zla diagnoza neprejde');
+      }
+      tapOn($(`.dr-card[data-id="${sick}"] rect`));
+      ok($(`.dr-tool[data-id="${SICK[sick].cure}"]`), `ordinacia: na vyber je liek ${SICK[sick].cure}`);
+      tapOn($(`.dr-tool[data-id="${SICK[sick].cure}"] circle`));
+      await sleep(TIMING.step + TIMING.cured + 50);
+      if (r === 0) ok(brokenRefs(dsvg).length === 0, `ordinacia: postavy maju farby (${brokenRefs(dsvg).slice(0, 3)})`);
+    }
+    await sleep(TIMING.room + 50);
+    ok($('#win').classList.contains('show'), `ordinacia ${level + 1}: vsetci vylieceni = vyhra`);
+    ok(saved().clinic === Math.min(10, decorBefore + patients), `ordinacia: dekoracie sa ulozili (${saved().clinic})`);
+    ok($$('.dr-decor > g').length === saved().clinic, 'ordinacia: dekoracie su v cakarni');
+  }
 }
 
 ok(errors.length === 0, `ziadne chyby v konzole (${errors.join(' | ')})`);

@@ -1,6 +1,6 @@
 // Service worker: po prvom nacitani hra bezi aj bez internetu.
 // Po zmene suborov zvys VERSION - stara cache sa zmaze a klient sa sam obnovi.
-const VERSION = 'v10';
+const VERSION = 'v11';
 const CACHE = `vesmirne-hadanky-${VERSION}`;
 
 const ASSETS = [
@@ -39,6 +39,7 @@ const ASSETS = [
   'js/games/easel.js',
   'js/games/coloring.js',
   'js/games/drawing.js',
+  'js/games/doctor.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/maskable-512.png',
